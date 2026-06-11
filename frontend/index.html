@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BST Phonebook</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>BST Phonebook</h1>
+            <p>Binary Search Tree Contact Management System</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="add">Add Contact</button>
+            <button class="tab-btn" data-tab="search">Search Contact</button>
+            <button class="tab-btn" data-tab="delete">Delete Contact</button>
+            <button class="tab-btn" data-tab="list">All Contacts</button>
+            <button class="tab-btn" data-tab="performance">Performance Test</button>
+        </div>
+
+        <div class="tab-content">
+            <!-- Add Contact Tab -->
+            <div id="add" class="tab-pane active">
+                <h2>Add New Contact</h2>
+                <form id="addContactForm">
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number:</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email (Optional):</label>
+                        <input type="email" id="email" name="email">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Contact</button>
+                </form>
+                <div id="addMessage" class="message"></div>
+            </div>
+
+            <!-- Search Contact Tab -->
+            <div id="search" class="tab-pane">
+                <h2>Search Contact</h2>
+                <div class="form-group">
+                    <label for="searchName">Search by Name:</label>
+                    <input type="text" id="searchName" placeholder="Enter name to search">
+                </div>
+                <button id="searchBtn" class="btn btn-primary">Search</button>
+                <div id="searchResult" class="result"></div>
+            </div>
+
+            <!-- Delete Contact Tab -->
+            <div id="delete" class="tab-pane">
+                <h2>Delete Contact</h2>
+                <div class="form-group">
+                    <label for="deleteName">Delete by Name:</label>
+                    <input type="text" id="deleteName" placeholder="Enter name to delete">
+                </div>
+                <button id="deleteBtn" class="btn btn-danger">Delete Contact</button>
+                <div id="deleteMessage" class="message"></div>
+            </div>
+
+            <!-- All Contacts Tab -->
+            <div id="list" class="tab-pane">
+                <h2>All Contacts</h2>
+                <div class="actions">
+                    <button id="refreshBtn" class="btn btn-secondary">Refresh</button>
+                    <button id="saveBtn" class="btn btn-secondary">Save to File</button>
+                    <button id="loadBtn" class="btn btn-secondary">Load from File</button>
+                </div>
+                <div id="contactsList" class="contacts-list"></div>
+                <div id="contactCount" class="contact-count"></div>
+            </div>
+
+            <!-- Performance Test Tab -->
+            <div id="performance" class="tab-pane">
+                <h2>Performance Test</h2>
+                <p>Compare BST search time vs sorted vector binary search on 10,000 contacts</p>
+                <div class="form-group">
+                    <label for="contactCount">Number of Contacts:</label>
+                    <input type="number" id="contactCount" value="10000" min="100" max="100000">
+                </div>
+                <button id="runPerformanceBtn" class="btn btn-primary">Run Performance Test</button>
+                <div id="performanceResults" class="performance-results"></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>BST Phonebook &copy; 2024 | Binary Search Tree Implementation</p>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
